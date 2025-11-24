@@ -1,40 +1,47 @@
-# Student Grade Monitoring System - Simple Version
+# Student Grade Monitoring System
 
 **CSC 307 - Data Structures and Algorithm Analysis**  
 **Fall 2025**
 
 ## Overview
 
-A simplified student grade management system with clear pseudocode and basic operations.
+A student grade management system using **AVL Tree** (self-balancing binary search tree) for efficient O(log n) operations, with clear pseudocode documentation.
 
-## Features
+## Key Features
 
-- ✅ Add student grades
-- 🔍 Search students by ID
-- 📝 Update grades
-- 🗑️ Delete student records
-- 📊 Display all students
-- 💾 Save/Load from CSV file
-- 📈 Automatic GPA calculation
+- ✅ **AVL Tree** - Self-balancing for guaranteed O(log n) performance
+- ✅ **Clear Pseudocode** - Every major function documented with pseudocode
+- ✅ **Multiple Courses** - Students can have multiple courses
+- ✅ **Automatic GPA** - Calculated from all grades (0-4.0 scale)
+- ✅ **Auto-Balancing** - Tree rebalances itself after insert/delete
+- ✅ **CSV Storage** - File-based persistence
+- ✅ **User-Friendly** - Clean menu interface
 
-## Files
+## Files Structure
 
-- `Student.h` - Student data structure
-- `GradeSystem.cpp` - Core functions with pseudocode
-- `main.cpp` - Menu interface
-- `grades.csv` - Data storage (created when saving)
+```
+aaukat/
+├── AVLNode.h          # AVL Node class definition
+├── AVLNode.cpp        # AVL Node implementation
+├── AVLTree.h          # AVL Tree class definition
+├── AVLTree.cpp        # AVL Tree with pseudocode
+├── main.cpp           # Main program with menu
+├── grades.csv         # Data storage
+├── Makefile           # Build configuration
+└── README.md          # This file
+```
 
 ## Compilation
 
-### Windows (PowerShell/CMD)
+### Windows
 ```bash
-g++ -o GradeSystem main.cpp GradeSystem.cpp
+g++ -std=c++11 -Wall -Wextra -o GradeSystem main.cpp AVLNode.cpp AVLTree.cpp
 GradeSystem.exe
 ```
 
 ### Linux/Mac
 ```bash
-g++ -o GradeSystem main.cpp GradeSystem.cpp
+g++ -std=c++11 -Wall -Wextra -o GradeSystem main.cpp AVLNode.cpp AVLTree.cpp
 ./GradeSystem
 ```
 
@@ -44,67 +51,150 @@ make
 make run
 ```
 
-## Usage
+## AVL Tree Operations
 
-1. Run the program
-2. Choose from menu options (1-7)
-3. Follow prompts to add, search, update, or delete records
-4. Save data to file before exiting
+### 1. Insert (O(log n))
+- Standard BST insertion
+- Updates node heights
+- Checks balance factor
+- Performs rotations if needed (LL, RR, LR, RL)
 
-## Operations Explained
+### 2. Search (O(log n))
+- Binary search on student ID
+- Left if ID < current, right if ID > current
 
-### Add Grade
-- Adds new student or new course to existing student
-- Automatically calculates GPA
+### 3. Update (O(log n))
+- Search for student
+- Update course grade
+- Recalculate GPA automatically
 
-### Search Student
-- Finds student by ID
-- Displays all courses and grades
+### 4. Delete (O(log n))
+- Standard BST deletion
+- Updates heights
+- Rebalances tree
 
-### Update Grade
-- Changes grade for a specific course
-- Recalculates GPA
+### 5. Display (O(n))
+- Inorder traversal
+- Shows students sorted by ID
 
-### Delete Student
-- Removes entire student record
-- Requires confirmation
+## Pseudocode Examples
 
-### Display All
-- Shows all students sorted by ID
-- Displays all courses for each student
+### Insert with Auto-Balancing
+```
+1. Perform standard BST insert:
+   - If null, create new node
+   - If ID < current, go left
+   - If ID > current, go right
+   - If ID == current, add course
 
-### Save/Load
-- CSV format: StudentID,Name,Course,Grade,GPA
-- Auto-saves all data
-- Loads on startup if file exists
+2. Update height of current node
+
+3. Calculate balance factor
+
+4. Check 4 rotation cases:
+   a) Left-Left: Right rotation
+   b) Right-Right: Left rotation
+   c) Left-Right: Left then right rotation
+   d) Right-Left: Right then left rotation
+
+5. Return updated node
+```
+
+### Search Operation
+```
+1. If node is null or ID matches, return node
+2. If ID < current ID, search left
+3. If ID > current ID, search right
+```
+
+### Calculate GPA
+```
+1. If no courses, GPA = 0.0
+2. For each course:
+   - Convert grade to GPA (A=4.0, B=3.0, C=2.0, D=1.0, F=0.0)
+   - Add to total
+3. GPA = total / number of courses
+```
+
+## Rotations Explained
+
+### Left Rotation (RR Case)
+```
+    x                y
+     \              / \
+      y     =>     x   C
+     / \            \
+    T2  C           T2
+```
+
+### Right Rotation (LL Case)
+```
+      y            x
+     /            / \
+    x     =>     A   y
+   / \              /
+  A   T2           T2
+```
+
+## Time Complexity
+
+| Operation      | Time Complexity | Reason               |
+| -------------- | --------------- | -------------------- |
+| Insert         | O(log n)        | AVL tree height      |
+| Search         | O(log n)        | Binary search        |
+| Update         | O(log n)        | Search + update      |
+| Delete         | O(log n)        | Delete + rebalance   |
+| Display All    | O(n)            | Visit all nodes      |
+| Save to File   | O(n)            | Visit all nodes      |
+| Load from File | O(n log n)      | n inserts of O(log n)|
+
+*Where n = number of students*
 
 ## Sample Data
 
-Create a `grades.csv` file:
+The system includes sample data in `grades.csv`:
 
 ```csv
 StudentID,Name,Course,Grade,GPA
-101,Alice Johnson,Math,95.00,3.80
-101,Alice Johnson,Physics,90.00,3.80
-102,Bob Smith,Chemistry,88.00,3.52
-103,Carol White,Biology,92.00,3.68
+10001,Alice Johnson,Data Structures,95.00,3.80
+10001,Alice Johnson,Algorithms,92.00,3.80
+10002,Bob Smith,Data Structures,88.00,3.52
+10003,Carol White,Algorithms,92.00,3.68
 ```
 
-## Algorithm Complexity
+## Menu Options
 
-| Operation | Time Complexity | Space Complexity |
-|-----------|----------------|------------------|
-| Add       | O(n)           | O(1)             |
-| Search    | O(n)           | O(1)             |
-| Update    | O(n)           | O(1)             |
-| Delete    | O(n)           | O(1)             |
-| Display   | O(n log n)     | O(1)             |
-| Save      | O(n*m)         | O(1)             |
-| Load      | O(n*m)         | O(n)             |
+1. **Add Grade** - Insert new student/course (auto-balances tree)
+2. **Search Student** - Find student by ID (O(log n))
+3. **Update Course Grade** - Change grade for specific course
+4. **Delete Record** - Remove course or entire student
+5. **Display All Students** - Show all records in sorted order
+6. **Save Data to File** - Export to CSV
+7. **Exit** - Close program (option to save)
 
-*Where n = number of students, m = average courses per student*
+## Why AVL Tree?
+
+| Feature                   | AVL Tree           | Simple Array/Vector |
+| ------------------------- | ------------------ | ------------------- |
+| Search Time               | O(log n)           | O(n)                |
+| Insert Time               | O(log n)           | O(n)                |
+| Delete Time               | O(log n)           | O(n)                |
+| Sorted Display            | Automatic (inorder)| Need to sort O(n log n)|
+| Worst Case Performance    | Guaranteed O(log n)| O(n)                |
+| Self-Balancing            | Automatic          | N/A                 |
+
+## CSC 307 Requirements Met
+
+✅ Advanced data structure (AVL Tree)
+✅ Self-balancing algorithm implementation  
+✅ Clear pseudocode documentation  
+✅ O(log n) operations  
+✅ Multiple operations (CRUD)  
+✅ File I/O (CSV)  
+✅ Menu-driven interface  
+✅ Input validation  
+✅ Makefile for compilation  
 
 ## License
 
 Educational project for CSC 307 coursework.
-

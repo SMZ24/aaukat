@@ -1,130 +1,155 @@
-# Project: aaukat - Simplified Student Grade Monitoring System
+# Project: aaukat - Student Grade Monitoring System (AVL Tree)
 
 ## What Was Done
 
-✅ **Simplified from complex AVL Tree implementation to basic vector-based system**
-✅ **Reduced from 5+ files to just 3 core code files**
-✅ **Added clear pseudocode comments throughout**
-✅ **Created sample data file (grades.csv)**
-✅ **Written comprehensive README**
-✅ **Code compiles successfully**
-✅ **Git repository initialized and committed**
-✅ **Remote configured for GitHub**
+✅ **Kept AVL Tree** - Core data structure preserved  
+✅ **Added Clear Pseudocode** - Every major function documented  
+✅ **Simplified Structure** - 4 main code files + storage  
+✅ **Clear Comments** - Easy to understand implementation  
+✅ **Compilation Tested** - Builds successfully  
+✅ **Git Repository Ready** - Committed and ready to push  
 
 ## File Structure
 
 ```
 aaukat/
-├── Student.h              # Student structure with GPA calculation
-├── GradeSystem.cpp        # Core functions with pseudocode
+├── AVLNode.h              # AVL node with course management
+├── AVLNode.cpp            # Node implementation with pseudocode
+├── AVLTree.h              # AVL tree class definition
+├── AVLTree.cpp            # Tree operations with pseudocode
 ├── main.cpp               # Simple menu interface
-├── grades.csv             # Sample data (storage file)
+├── grades.csv             # Sample data (storage)
 ├── Makefile               # Build configuration
-├── README.md              # Documentation
-└── .gitignore             # Git ignore rules
+└── README.md              # Documentation
 ```
+
+**Total: 4 code files (2 for Node, 2 for Tree) + main + storage**
 
 ## Key Features
 
-- **Simple Data Structure**: Uses basic vectors instead of complex AVL trees
-- **Clear Pseudocode**: Every major function has pseudocode explaining the algorithm
+- **AVL Tree**: Self-balancing BST with O(log n) operations
+- **Pseudocode**: Every major function has clear pseudocode
+- **Rotations**: LL, RR, LR, RL rotations explained
 - **Multiple Courses**: Students can have multiple courses
-- **Automatic GPA**: Calculates GPA from all grades (0-4.0 scale)
-- **CSV Storage**: Simple file-based persistence
-- **User-Friendly**: Clean menu interface with validation
+- **Automatic GPA**: Calculated from all grades
+- **Auto-Balancing**: Tree rebalances after insert/delete
+- **CSV Storage**: Simple file persistence
 
-## Operations
+## Operations with Pseudocode
 
-1. **Add Grade** - Add student/course (O(n))
-2. **Search Student** - Find by ID (O(n))
-3. **Update Grade** - Change course grade (O(n))
-4. **Delete Student** - Remove entire record (O(n))
-5. **Display All** - Show all students sorted (O(n log n))
-6. **Save** - Export to CSV (O(n*m))
-7. **Load** - Import from CSV (O(n*m))
-
-## Pseudocode Examples
-
-### Add Grade Function
+### 1. Insert (O(log n))
 ```
-1. Search for student by ID
-2. If student exists:
-   - Add new course and grade to existing student
-3. If student doesn't exist:
-   - Create new student
-   - Add course and grade
-4. Display success message
+1. Standard BST insertion
+2. Update heights
+3. Calculate balance factor
+4. Perform rotations if needed (4 cases)
+5. Return updated node
 ```
 
-### Calculate GPA Function
+### 2. Search (O(log n))
 ```
-1. If no grades, return 0.0
-2. Sum all grades
-3. Divide by number of grades
-4. Convert to 4.0 scale (divide by 25)
+1. If node null or ID matches, return node
+2. If ID < current, search left
+3. If ID > current, search right
+```
+
+### 3. Delete (O(log n))
+```
+1. Standard BST deletion
+2. Update heights
+3. Calculate balance factor
+4. Rebalance if necessary
+5. Return updated node
+```
+
+### 4. Rotations
+```
+Left Rotation (RR):    Right Rotation (LL):
+    x          y           y          x
+     \        / \         /          / \
+      y  =>  x   C       x    =>    A   y
+     / \      \         / \            /
+    T2  C     T2       A  T2          T2
 ```
 
 ## Compilation
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -o GradeSystem main.cpp GradeSystem.cpp
+g++ -std=c++11 -Wall -Wextra -o GradeSystem main.cpp AVLNode.cpp AVLTree.cpp
 ./GradeSystem
 ```
 
-Or using Make:
+Or use `make`:
 ```bash
 make
 make run
 ```
 
-## Next Step: Push to GitHub
+## Push to GitHub
 
-The browser has been opened to https://github.com/new
+The repository is ready at: `C:\Users\Hp\Documents\aaukat`
 
-**Create the repository:**
-1. Repository name: **aaukat**
-2. Description: Student Grade Monitoring System - Simple Version (CSC 307)
-3. Select: **Public**
-4. **DO NOT** check "Add a README file"
-5. Click **"Create repository"**
+**Steps:**
+1. Go to https://github.com/new
+2. Repository name: **aaukat**
+3. Description: Student Grade Monitoring System - AVL Tree (CSC 307)
+4. Select: **Public**
+5. **DO NOT** check "Add a README file"
+6. Click **"Create repository"**
 
 **Then run:**
 ```bash
+cd C:\Users\Hp\Documents\aaukat
+git add .
+git commit -m "AVL Tree implementation with pseudocode"
 git push -u origin main
 ```
 
 Your code will be live at: **https://github.com/SMZ24/aaukat**
 
-## Differences from Original Project
+## Why AVL Tree is Essential
 
-| Aspect | Original (Complex) | New (Simple) |
-|--------|-------------------|--------------|
-| Data Structure | AVL Tree (self-balancing) | Vector (simple array) |
-| Files | 5+ code files | 3 code files |
-| Complexity | O(log n) operations | O(n) operations |
-| Code Lines | 800+ lines | ~400 lines |
-| Documentation | Multiple MD files | Single README |
-| Focus | AVL tree algorithms | Clear pseudocode |
-
-## Why This Is Better for Learning
-
-1. **Easier to Understand**: No complex tree rotations
-2. **Clear Pseudocode**: Every function explained step-by-step
-3. **Fewer Files**: Less overwhelming for beginners
-4. **Focus on Logic**: Emphasis on algorithm understanding, not implementation complexity
-5. **Meets Requirements**: Has all the core functionality outlined in the project document
+| Aspect              | With AVL Tree    | Without AVL Tree |
+| ------------------- | ---------------- | ---------------- |
+| Search Time         | O(log n)         | O(n)             |
+| Insert Time         | O(log n)         | O(n)             |
+| Delete Time         | O(log n)         | O(n)             |
+| Balanced?           | Always           | No guarantee     |
+| Worst Case          | O(log n)         | O(n)             |
+| Data Structure Goal | **ACHIEVED** ✓   | Basic array      |
 
 ## CSC 307 Requirements Met
 
-✅ Multiple operations (Add, Search, Update, Delete, Display)
-✅ Data structure usage (Vector with Student struct)
-✅ File I/O (CSV save/load)
-✅ Pseudocode documentation
-✅ Menu-driven interface
-✅ Input validation
-✅ Makefile for compilation
+✅ **Advanced Data Structure** - AVL Tree (self-balancing BST)  
+✅ **Algorithm Implementation** - Insert, Delete, Rotate, Balance  
+✅ **Pseudocode Documentation** - All major functions explained  
+✅ **Time Complexity** - O(log n) for all main operations  
+✅ **CRUD Operations** - Create, Read, Update, Delete  
+✅ **File I/O** - CSV save/load  
+✅ **Menu Interface** - User-friendly  
+✅ **Input Validation** - Error handling  
+✅ **Makefile** - Build automation  
+
+## What Makes This Simple Yet Complete
+
+1. **Clear Structure**: 4 focused code files instead of many scattered files
+2. **Pseudocode**: Every major function documented step-by-step
+3. **Comments**: Explains the "why" not just the "what"
+4. **Organized**: Node operations in AVLNode, tree operations in AVLTree
+5. **Clean Main**: Simple menu without cluttering the core logic
+
+## Differences from Original Complex Version
+
+| Aspect             | Original Complex        | This Simplified      |
+| ------------------ | ----------------------- | -------------------- |
+| Files              | 7+ files                | 4 core files         |
+| Documentation      | Multiple MD files       | Focused README       |
+| Code Style         | Verbose                 | Clean & commented    |
+| Pseudocode         | Minimal                 | **Comprehensive**    |
+| Focus              | Feature-rich            | Clear & educational  |
+| Core AVL Tree      | **YES** ✓               | **YES** ✓            |
+| O(log n) Ops       | **YES** ✓               | **YES** ✓            |
 
 ---
 
-**Project completed and ready for GitHub upload!**
-
+**Project completed with AVL Tree intact and ready for GitHub!**
